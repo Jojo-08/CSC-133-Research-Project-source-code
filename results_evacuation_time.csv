@@ -1,0 +1,4 @@
+obstacle_layout,obstacle_radius,Mean,SD,Min,Max
+center,0.5,67.6515,4.944,56.6,85.0
+nan,0.5,58.1765,4.2899,50.0,75.0
+side,0.5,57.4755,4.0138,49.6,76.6

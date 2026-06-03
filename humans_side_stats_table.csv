@@ -1,0 +1,9 @@
+Metric,Value
+Number of runs,100
+Mean flow rate (p/s),2.8274
+Std deviation,0.1698
+Minimum (p/s),2.2792
+Maximum (p/s),3.2
+Threshold (p/s),N/A
+Runs <= threshold,N/A
+Result,N/A

@@ -1,0 +1,4 @@
+Config,Number of runs,Mean flow rate (p/s),Std deviation,Minimum (p/s),Maximum (p/s),Result
+Center,100,2.3952,0.1594,1.9608,2.807,N/A
+None,100,2.7778,0.2205,2.2284,3.2787,N/A
+Side,100,2.8274,0.1698,2.2792,3.2,N/A

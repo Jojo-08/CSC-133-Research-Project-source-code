@@ -1,0 +1,8 @@
+Metric,Value
+Number of runs,100
+Mean flow rate (p/s),1.0198
+Std deviation,0.0184
+Minimum (p/s),0.9852
+Maximum (p/s),1.0834
+IMO threshold (p/s),1.33
+Result,PASS
