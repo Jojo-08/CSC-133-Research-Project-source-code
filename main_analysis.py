@@ -6,7 +6,7 @@ from scipy import stats
 from itertools import combinations  
 
 # Load BehaviorSpace output
-df = pd.read_csv("main_scenarios.csv", skiprows=6)
+df = pd.read_csv("revised_test/CSC133_source_code Main Scenario-table.csv", skiprows=6)
 df.columns = [
     "run", 
     "obstacle_layout", 

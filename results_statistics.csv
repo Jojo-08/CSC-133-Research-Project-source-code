@@ -1,10 +1,10 @@
 metric,A,B,KW_H,KW_p,MW_p_adj,effect_r
-Evacuation Time (s),none,center,1.601,0.449,0.8143,0.045
-Evacuation Time (s),none,side,1.601,0.449,1.0,0.012
-Evacuation Time (s),center,side,1.601,0.449,0.8652,-0.043
-Collision Frequency,none,center,1.723,0.4226,1.0,-0.022
-Collision Frequency,none,side,1.723,0.4226,1.0,0.03
-Collision Frequency,center,side,1.723,0.4226,0.5572,0.054
-Tangential Momentum,none,center,100.037,0.0,0.0,0.341
-Tangential Momentum,none,side,100.037,0.0,1.0,-0.016
-Tangential Momentum,center,side,100.037,0.0,0.0,-0.366
+Evacuation Time (s),none,center,0.51,0.7751,1.0,0.03
+Evacuation Time (s),none,side,0.51,0.7751,1.0,0.011
+Evacuation Time (s),center,side,0.51,0.7751,1.0,-0.016
+Collision Frequency,none,center,3.091,0.2132,0.3988,-0.061
+Collision Frequency,none,side,3.091,0.2132,1.0,0.003
+Collision Frequency,center,side,3.091,0.2132,0.3707,0.063
+Tangential Momentum,none,center,169.123,0.0,0.0,0.461
+Tangential Momentum,none,side,169.123,0.0,1.0,-0.02
+Tangential Momentum,center,side,169.123,0.0,0.0,-0.459

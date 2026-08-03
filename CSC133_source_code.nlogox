@@ -10,6 +10,7 @@
   last-check-tick
   exit-half-width
   humans-test?
+  cumulative-collision-count 
   collision-count        ; total collisions recorded
   tangential-momentum    ; accumulated tangential momentum
   current-density        ; real-time density
@@ -31,6 +32,7 @@ turtles-own [
   last-ycor
   stuck-timer
   actual-step
+  prev-neighbors
 ]
 
 to setup
@@ -41,6 +43,7 @@ to setup
   set imo11-test? false
   setup-environment
   spawn-agents
+  set cumulative-collision-count 0
   set collision-count 0
   set tangential-momentum 0
   set current-density 0
@@ -75,7 +78,7 @@ to setup-humans-test
     set shape "circle"
     set size 3.5
     set color blue
-    set reaction-delay 0
+    set reaction-delay (random-exponential 20)
     set avoiding? false
     set avoid-timer 0
     set has-waypoint? false
@@ -87,7 +90,7 @@ to setup-humans-test
     set last-xcor 0
     set last-ycor 0
     set stuck-timer 0
-    
+    set prev-neighbors no-turtles
     ifelse random-float 100 < 15
       [ set irrational-route? true ]
       [ set irrational-route? false ]
@@ -130,7 +133,7 @@ to setup-imo11-test
     set last-ycor 0
     set stuck-timer 0
     set irrational-route? false
-
+    set prev-neighbors no-turtles
     ; FIXED: Spawn ONLY inside the bottom 8x5m room (-25 to 25)
     move-to one-of patches with [
       pcolor = white and
@@ -182,6 +185,7 @@ to setup-imo4-test
     set stuck-timer 0
     set irrational-route? false  ; IMO Test 4: all agents rational
     set imo4-test? true
+    set prev-neighbors no-turtles 
     move-to one-of patches with [
       pycor < 0 and
       pycor > min-pycor + 5 and   ; was + 2
@@ -333,6 +337,7 @@ to spawn-agents
     set last-xcor 0
     set last-ycor 0
     set stuck-timer 0
+    set prev-neighbors no-turtles 
     ifelse random-float 100 < 15
       [ set irrational-route? true ]
       [ set irrational-route? false ]
@@ -473,7 +478,7 @@ to go
       let wall-buffer 3.25
       if xcor < min-pxcor + wall-buffer [ set xcor min-pxcor + wall-buffer ]
       if xcor > max-pxcor - wall-buffer [ set xcor max-pxcor - wall-buffer ]
-      if pycor < min-pycor + wall-buffer [ set pycor min-pycor + wall-buffer ]
+      if ycor < min-pycor + wall-buffer [ set pycor min-pycor + wall-buffer ]
       
       ; Top wall & Doorframe collision
       if pycor > max-pycor - wall-buffer [
@@ -551,13 +556,16 @@ to go
       
   ]
   
-  ; --- METRIC 1: Collision frequency ---
-  ; Count all agent pairs currently within collision radius (0.35m = 3.5 patches)
+  ; --- METRIC 1: Collision frequency (edge-triggered: count NEW contacts only) ---
+  set collision-count 0
   ask turtles [
-    let colliding-neighbors other turtles in-radius 3.5
-    set collision-count collision-count + count colliding-neighbors
+    let current-neighbors other turtles in-radius 3.5
+    ; Only count neighbors that weren't already touching us last tick
+    let new-contacts current-neighbors with [not member? self [prev-neighbors] of myself]
+    set collision-count collision-count + count new-contacts
+    set prev-neighbors current-neighbors
   ]
-  ; Divide by 2 to avoid double counting each pair
+  ; Divide by 2: both agents in a pair register the new contact independently
   set collision-count collision-count / 2
 
   ; --- METRIC 2: Tangential momentum (Jiang et al. 2014 approximation) ---
@@ -579,7 +587,7 @@ to go
     set flow-log lput agents-exited flow-log
   ]
   
-  set cumulative-collision-count cumulative-collision-count + collision_count
+  set cumulative-collision-count cumulative-collision-count + collision-count
   
   tick
 
@@ -911,7 +919,7 @@ end
 
 
 to-report get-collision-frequency
-  report cumulative-collision-count / ticks
+  report cumulative-collision-count / (ticks * 0.1)
 end
 
 to-report get-evacuation-time-seconds
